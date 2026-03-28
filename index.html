@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automata Studio — EFREI Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Vis.js for Graph Visualization -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <i class="ph-duotone ph-graph"></i>
+                <h2>Automata Studio</h2>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="select-wrapper">
+                    <label for="fa-select">Select Automaton</label>
+                    <select id="fa-select">
+                        <option value="" disabled selected>Loading...</option>
+                    </select>
+                </div>
+
+                <div class="fa-details-card" id="fa-details-card" style="display: none;">
+                    <h3><i class="ph ph-info"></i> Properties</h3>
+                    <ul class="details-list">
+                        <li><span>Alphabet</span> <strong id="det-alphabet">-</strong></li>
+                        <li><span>States</span> <strong id="det-states">-</strong></li>
+                        <li><span>Initial</span> <strong id="det-init">-</strong></li>
+                        <li><span>Final</span> <strong id="det-final">-</strong></li>
+                        <li><span>Transform</span><strong id="det-status" class="status-badge">Loaded</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>EFREI • Finite Automata Project</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Action Bar -->
+            <header class="action-bar glass-panel">
+                <div class="action-group" id="action-buttons" style="opacity: 0.5; pointer-events: none;">
+                    <button id="btn-analyze" class="btn btn-outline" title="Analyze Deterministic, Complete, Standard">
+                        <i class="ph ph-magnifying-glass"></i> Analyze
+                    </button>
+                    <div class="divider"></div>
+                    <button id="btn-standardize" class="btn btn-primary">Standardize</button>
+                    <button id="btn-determinize" class="btn btn-primary">Determinize (CDFA)</button>
+                    <button id="btn-minimize" class="btn btn-primary">Minimize (MCDFA)</button>
+                    <div class="divider"></div>
+                    <button id="btn-complementary" class="btn btn-secondary" title="Bonus Feature">
+                        <i class="ph ph-yin-yang"></i> Complementary
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace: Graph & Table -->
+            <div class="workspace">
+                <div class="visualizer glass-panel">
+                    <div class="visualizer-header">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-target="graph-view"><i class="ph ph-projector-screen"></i> Graph View</button>
+                            <button class="tab-btn" data-target="table-view"><i class="ph ph-table"></i> Transition Table</button>
+                        </div>
+                        <h3 id="current-fa-title">No Automaton Selected</h3>
+                    </div>
+                    
+                    <div class="visualizer-body">
+                        <!-- Vis.js Graph -->
+                        <div id="graph-view" class="view-panel active">
+                            <div id="network-container"></div>
+                            <div class="placeholder-msg" id="graph-placeholder">Select an automaton to visualize</div>
+                        </div>
+
+                        <!-- HTML Transition Table -->
+                        <div id="table-view" class="view-panel">
+                            <div class="table-container" id="table-container">
+                                <!-- Generated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right / Bottom side: Analysis & Test Word & Trace -->
+                <div class="side-panels">
+                    
+                    <div class="word-tester glass-panel">
+                        <h3><i class="ph ph-keyboard"></i> Word Recognition</h3>
+                        <div class="input-group">
+                            <input type="text" id="word-input" autocomplete="off" placeholder="Enter word (e.g. aba)">
+                            <button id="btn-recognize" class="btn btn-accent">Test</button>
+                        </div>
+                        <div id="word-result" class="word-result"></div>
+                    </div>
+
+                    <div class="terminal glass-panel">
+                        <div class="terminal-header">
+                            <span><i class="ph ph-terminal-window"></i> Trace Output</span>
+                            <button id="btn-clear-trace" class="btn-icon"><i class="ph ph-trash"></i></button>
+                        </div>
+                        <pre id="trace-output">System initialized. Waiting for input...</pre>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Message here</div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
