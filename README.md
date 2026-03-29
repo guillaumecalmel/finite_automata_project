@@ -22,18 +22,40 @@ automata_project/
 
 ### 1. First time only — generate the automata files
 ```bash
+# Windows
+py generate_automata_files.py
+
+# Mac / Linux
 python3 generate_automata_files.py
 ```
 This creates the `automata/` folder with one `.txt` file per automaton (fa01.txt to fa44.txt).
 
-### 2. Run the program
+### 2. Choose your interface
+
+#### Option A: Web Interface (Recommended)
+This provides a visual "Automata Studio" in your browser.
 ```bash
+# Windows
+py server.py
+
+# Mac / Linux
+python3 server.py
+```
+Then open [http://localhost:8000](http://localhost:8000) in your web browser.
+
+#### Option B: Terminal (CLI)
+This runs the interactive menu directly in your console.
+```bash
+# Windows
+py main.py
+
+# Mac / Linux
 python3 main.py
 ```
 Then enter the number of the automaton you want to study (e.g. `6` for FA #06).
 
-### 3. Interactive menu
-Once an automaton is loaded, you get a menu:
+### 3. Interactive menu (CLI mode)
+Once an automaton is loaded in CLI mode, you get a menu:
 ```
 1. Display the FA
 2. Analyze (deterministic / complete / standard)
